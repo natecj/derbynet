@@ -172,6 +172,29 @@ if (read_raceinfo('max-runs-per-car', 0) != 0) {
                 value="<?php echo sprintf("%0.1f", read_raceinfo('now-racing-linger-ms', 10000) / 1000); ?>"
            step="0.1" class="do-not-post not-mobile" style="width: 100px;"/>
       </p>
+      <p>
+        <label for="webhook-url">Webhook URL (optional)</label>
+        <input id="webhook-url" name="webhook-url" type="text" class="not-mobile"
+               size="50"
+               value="<?php echo htmlspecialchars(read_raceinfo('webhook-url', ''), ENT_QUOTES, 'UTF-8'); ?>"/>
+      </p>
+      <p>
+        If set, DerbyNet sends an HTTP POST with a JSON body to this URL
+        whenever a heat result is recorded, whether entered manually or
+        reported by a track timer. Leave blank to disable.
+      </p>
+      <p>
+        <label for="webhook-secret">Webhook signing secret (optional)</label>
+        <input id="webhook-secret" name="webhook-secret" type="text" class="not-mobile"
+               size="50"
+               value="<?php echo htmlspecialchars(read_raceinfo('webhook-secret', ''), ENT_QUOTES, 'UTF-8'); ?>"/>
+      </p>
+      <p>
+        If set, each webhook request includes an X-DerbyNet-Signature header
+        (an HMAC-SHA256 hex digest of the request body, using this secret)
+        so the receiver can verify the request actually came from this
+        server.
+      </p>
     </div>
   </div>
 

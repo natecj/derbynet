@@ -83,6 +83,8 @@ if (have_permission(SET_UP_PERMISSION)) {
     'use-xbs' => array('setting' => 'use-xbs', 'type' => 'checkbox'),
     'video-dir' => array('setting' => 'video-directory'),
     'warn-no-timer' => array('setting' => 'warn-no-timer', 'type' => 'checkbox'),
+    'webhook-url' => array('setting' => 'webhook-url'),
+    'webhook-secret' => array('setting' => 'webhook-secret'),
     'xbs-award' => array('setting' => 'xbs-award'),
   );
 

@@ -2,6 +2,7 @@
 
 require_once('inc/last-heat.inc');
 require_once('inc/timer-test.inc');
+require_once('inc/webhooks.inc');
 
 // Utility function used in action.timer-message
 function is_all_zeroes($results) {
@@ -161,7 +162,18 @@ function write_heat_results($results) {
     }
 
     record_last_heat($roundid, $heat);
-    
+
+    fire_webhook('heat-result', array('classid' => @$current['classid'],
+                                      'class' => @$current['class'],
+                                      'roundid' => $roundid,
+                                      'round' => @$current['round'],
+                                      'heat' => $heat,
+                                      'lanes' => array_map(function($entry) {
+                                        return array('lane' => $entry['lane'],
+                                                     'finishtime' => $entry['finishtime'],
+                                                     'finishplace' => $entry['finishplace']);
+                                      }, $all_times)));
+
     return true;
   }
 }
